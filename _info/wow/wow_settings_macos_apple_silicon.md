@@ -21,6 +21,7 @@ create a macro with these
 /console vsync 1
 /console ResampleAlwaysSharpen 1
 /console GxWindowedResolution 2254x1268
+/reload
 
 ```
 
