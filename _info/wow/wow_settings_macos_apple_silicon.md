@@ -2,6 +2,8 @@
 
 WTF/Config.wtf
 
+create a macro with these
+
 ```
 /console targetFPS 0
 /console maxFPS 117
