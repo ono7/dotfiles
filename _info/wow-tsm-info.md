@@ -1,7 +1,15 @@
-```markdown
+````markdown
+- TODO: 2026-12-01 14:40
+
+sniping formula changes
+
+lowered regional sales rate to > 0.20 from 0.10
+changed max auctions of the item from 25 to 8 or less
+
 # TSM Formulas Backup (`Default` Profile)
 
 ## Restore Order
+
 1. Create Custom Price Sources first.
 2. Create Operations (Shopping, Sniper, Auctioning, Crafting, Mailing, Vendoring, Warehousing).
 3. Set up groups and apply operation overrides on the main parent groups listed below.
@@ -13,8 +21,8 @@
 ```text
 tgbuycap
 5g
-
 ```
+````
 
 ```text
 buycap
