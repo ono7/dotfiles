@@ -3,8 +3,20 @@
 WTF/Config.wtf
 
 create a macro with these
+we must set this in macos because of the apple silicon bug that makes some cores sleep
+
+this will give us a tiny fps counter in the foreground that keeps the metal renderer awake and at 100% GPU
 
 ```
+launchctl unsetenv MTL_HUD_SCALE_FACTOR
+launchctl setenv MTL_HUD_ENABLED 1
+launchctl setenv MTL_HUD_ALIGNMENT bottomright
+launchctl setenv MTL_HUD_ELEMENTS fps
+launchctl setenv MTL_HUD_SCALE 0.1
+```
+
+```
+# first macro
 /console targetFPS 0
 /console maxFPS 117
 /console useTargetFPS 0
@@ -16,6 +28,7 @@ create a macro with these
 /console gxMTAlpha 1
 /console gxMaxFrameLatency 2
 
+# second macro
 /console GxApi MTL
 /console RenderScale 0.75
 /console vsync 1
