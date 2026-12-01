@@ -84,7 +84,7 @@ defaults write com.apple.finder NewWindowTargetPath -string "file:///${HOME}/"
 defaults write NSGlobalDomain WebKitDeveloperExtras -bool true
 
 # Have the Dock show only active apps
-defaults write com.apple.dock static-only -bool true
+defaults write com.apple.dock static-only -bool false
 # defaults write com.apple.dock static-only -bool false
 
 # Set Dock autohide
@@ -137,15 +137,17 @@ defaults write com.apple.coreservices.useractivityd ActivityAdvertisingAllowed -
 defaults write com.apple.coreservices.useractivityd ActivityReceivingAllowed -bool false
 defaults -currentHost write com.apple.controlcenter AirplayReceiverEnabled -bool false
 
-# fast dock
-defaults write com.apple.dock autohide-time-modifier -float 0;
-defaults write com.apple.dock autohide-delay -float 0;
+# disable click desktop to show windows
+defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 
-defaults write com.apple.dock no-bouncing -bool true
-defaults write com.apple.dock expose-animation-duration -float 0.1
+# fast dock
+defaults write com.apple.dock autohide-delay -float 0
+defaults write com.apple.dock autohide-time-modifier -float 0.5
+defaults write com.apple.dock no-bouncing -bool false
+#defaults write com.apple.dock expose-animation-duration -float 0.1
 
 # move dock to the righs
-defaults write com.apple.dock orientation -string "left"
+defaults write com.apple.dock orientation -string "bottom"
 
 # faster dock effect
 defaults write com.apple.dock mineffect -string "scale"
