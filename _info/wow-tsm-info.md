@@ -1,3 +1,25 @@
+```shopping
+# this is the global shopping formula
+
+check(
+    trueval,
+    ifgt(
+        trueval,
+        3g,
+        ifgt(
+            0.95*trueval,
+            minprofit,
+            min(
+                60%trueval,
+                0.95*trueval - minprofit,
+                buycap
+            )
+        )
+    )
+)
+
+```
+
 ````markdown
 - TODO: 2026-12-01 14:40
 
@@ -5,6 +27,75 @@ sniping formula changes
 
 lowered regional sales rate to > 0.20 from 0.10
 changed max auctions of the item from 25 to 8 or less
+
+- 2026-12-01 16:06 changes to the formala have been made
+  This Sniper rule checks whether dbminbuyout is within your buy ceiling for items
+  with a region sale rate above 0.03 (roughly >3% sell-through per listing cycle).
+  If the item clears the sale-rate check and its post-5%-AH-cut baseline (0.95 *
+  min(trueval, dbminbuyout)) exceeds your minprofit (2g), it caps your buy price
+  at the lowest of 30% of trueval, 65% of dbminbuyout, post-cut value minus
+  minprofit, or your buycap (10g).
+
+- 2026-12-01 16:09 if changing avg rate we need to relax the trueval contrain
+  30% truval means that 30% is the maximun I am willing to pay and expect a 70%
+  discount.
+
+  If you bump this rule to 0.20, you can safely relax 30%trueval back up toward
+  45%–50%trueval on this fast operation (since fast movers don't need a 70% buffer
+  against relist risk), while keeping a separate 0.03 + 30%trueval operation if
+  you still want to catch deep-discount slow snipes on the side.
+  2026-12-01 16:06
+
+```lua
+check(
+    dbminbuyout,
+    ifgt(
+        dbregionsalerate,
+        0.03,
+        ifgt(
+            0.95 * min(trueval, dbminbuyout),
+            minprofit,
+            min(
+                30%trueval,
+                65%dbminbuyout,
+                0.95 * min(trueval, dbminbuyout) - minprofit,
+                buycap
+            )
+        )
+    )
+)
+```
+
+```backup
+check(
+    dbminbuyout,
+    ifgt(
+        dbregionsalerate,
+        0.20,
+        iflt(
+            dbnumauctions,
+            8,
+            ifgt(
+                0.95*min(
+                    trueval,
+                    dbminbuyout
+                ),
+                minprofit,
+                min(
+                    45%trueval,
+                    65%dbminbuyout,
+                    0.95*min(
+                        trueval,
+                        dbminbuyout
+                    )
+                    -minprofit,
+                    buycap
+                )
+            )
+        )
+    )
+)
+```
 
 # TSM Formulas Backup (`Default` Profile)
 
