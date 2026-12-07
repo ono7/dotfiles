@@ -167,10 +167,14 @@ defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
 
+# enable raw mouse support, for gaming
+defaults write -g com.apple.mouse.scaling -float -1
+
 # Disable automatic Spaces rearrangement: Stops macOS from shuffling your
 # virtual desktops based on most recent usage.
 # defaults write com.apple.dock mru-spaces -bool false
 killall sharingd useractivityd rapportd Dock 2>/dev/null || echo "Done"
+
 
 # you can test this with
 # sudo ping -f -c 500 198.18.0.10
