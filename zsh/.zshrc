@@ -291,9 +291,11 @@ dotp() {
   echo "$HOME/.dotfiles"
   cd ~/.dotfiles || return
   git pull
+  git stat
   echo "$HOME/.config/nvim"
   cd ~/.config/nvim || return
   git pull
+  git stat
   cd "$my_dir" || return
 }
 
