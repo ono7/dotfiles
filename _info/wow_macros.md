@@ -11,6 +11,15 @@ this is useful for updating wow addon toc when updates are applied
 
 ## hunter
 
+this is probably the best wingclip macro
+
+```wingclip
+#showtooltip Wing Clip
+/stopcasting
+/cqs
+/cast [@mouseover,harm,nodead][harm,nodead] Wing Clip
+```
+
 ```
 #showtooltip Hunter's Mark
 /cleartarget [dead][help]
