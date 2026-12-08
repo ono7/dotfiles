@@ -20,14 +20,20 @@ this is probably the best wingclip macro
 /cast [@mouseover,harm,nodead][harm,nodead] Wing Clip
 ```
 
+## best Aspect macro single button
+
+```Single button Aspect switcher
+#showtooltip
+/cast [mod:ctrl] !Aspect of the Cheetah; [mod:shift] !Aspect of the Hawk; !Aspect of the Monkey
 ```
+
+```Hunter's mark
 #showtooltip Hunter's Mark
 /cleartarget [dead][help]
 /tar [@mouseover,harm,nodead]
 /targetenemy [noexists]
-/cast Hunter's Mark
-/petattack
-/startattack
+/petattack [@mouseover,harm,nodead][harm,nodead]
+/cast [@mouseover,harm,nodead][harm,nodead] Hunter's Mark
 ```
 
 this works because it relies on the fact that wow midnight will target the casters currently casting first
