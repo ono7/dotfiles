@@ -170,6 +170,14 @@ defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
 # enable raw mouse support, for gaming
 defaults write -g com.apple.mouse.scaling -float -1
 
+# menu bar icon spacing
+defaults -currentHost write -globalDomain NSStatusItemSpacing -int 6
+defaults -currentHost write -globalDomain NSStatusItemSelectionPadding -int 6
+
+# undo menu bar icon spacing
+# defaults -currentHost delete -globalDomain NSStatusItemSpacing
+# defaults -currentHost delete -globalDomain NSStatusItemSelectionPadding
+
 # Disable automatic Spaces rearrangement: Stops macOS from shuffling your
 # virtual desktops based on most recent usage.
 # defaults write com.apple.dock mru-spaces -bool false
@@ -178,3 +186,4 @@ killall sharingd useractivityd rapportd Dock 2>/dev/null || echo "Done"
 
 # you can test this with
 # sudo ping -f -c 500 198.18.0.10
+
