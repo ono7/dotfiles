@@ -1,0 +1,18 @@
+---
+services:
+  scp-sftp:
+    container_name: scp-sftp-server
+    image: scp-sftp-server:latest
+    platform: linux/amd64
+    # pull_policy: never (always in prod, never for testing locally)
+    pull_policy: never
+    restart: unless-stopped
+
+    ports:
+      - "2022:2022"
+
+    volumes:
+      - ./firmware:/data/getfiles:ro
+
+    environment:
+      DISABLE_TCP_NODELAY: "1"
