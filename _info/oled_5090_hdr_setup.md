@@ -38,7 +38,7 @@ Connection: DisplayPort 2.1 (DP80)
 - Max Frame Rate: 225 FPS
 - Vertical Sync: On
 - Low Latency Mode: Ultra (or On when using in-game Reflex)
-- Power Management Mode: Prefer maximum performance
+- Power Management Mode: Prefer maximum performance (do we need this?)
 - Image Scaling / RTX Dynamic Vibrance: Off
 - RTX HDR:
   - WoW: Forever: On
